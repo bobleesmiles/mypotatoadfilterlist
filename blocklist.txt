@@ -1,5 +1,5 @@
 ! Title: Reddit and X mirror blocklist
-! Updated: 2026-12-04 07:01 UTC
+! Updated: 2026-12-04 07:05 UTC
 ! Entries: 1571 (cap 40000)
 ||anonyig*^
 ||bunkr*^
@@ -470,6 +470,7 @@
 ||pixnoll.com^
 ||pixnoy.com^
 ||pixwox.com^
+||nitter.privacyredirect.com^
 ||proxigram.privacyredirect.com^
 ||redlib.privacyredirect.com^
 ||redlib.privadency.com^
