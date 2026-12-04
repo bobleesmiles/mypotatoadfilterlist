@@ -1,1 +1,1 @@
-# One domain per line. Never blocked, even if a source lists it.
+! Domains to keep out of the list, one per line (||example.com^ or example.com).

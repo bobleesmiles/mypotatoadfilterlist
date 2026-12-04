@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Builds a blocklist of public Reddit and X/Twitter mirror (alternative front-end) domains.
+"""Builds an AdGuard Home blocklist of public Reddit and X/Twitter mirror (alternative front-end) domains.
 
-Sources are the instance lists the front-end projects publish themselves. Output goes to three files
-with the same domains in three formats, so any blocker can use one of them:
+Sources are the instance lists the front-end projects publish themselves, plus extra.txt (hand-added
+rules). Output is one file, blocklist.txt, in AdGuard syntax (||example.com^).
 
-  blocklist.txt   adblock syntax  (AdGuard Home, AdGuard apps, uBlock Origin, Pi-hole, NextDNS-style tools)
-  hosts.txt       hosts syntax    (Pi-hole, hosts files, most routers)
-  domains.txt     one per line    (anything else)
+extra.txt   rules to add by hand: ||example.com^, a bare domain, or a wildcard such as ||name*^
+allow.txt   domains to keep out
 
-Edit extra.txt to add domains by hand and allow.txt to keep a domain out. Standard library only.
+Standard library only.
 """
 import json, re, sys, urllib.request
 from datetime import datetime, timezone
@@ -24,6 +23,9 @@ REDDIT = {"redlib", "libreddit", "teddit"}
 TWITTER = {"nitter", "shitter"}
 DOMAIN = re.compile(r"^(?=.{4,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$")
 # never block these even if a source lists them (a bad upstream entry must not take out a real site)
+# Size cap. Common ad/adult blocklists hold roughly 80,000-200,000 entries (StevenBlack hosts ~80k,
+# its adult list ~77k, AdGuard DNS filter ~200k); this list is capped at half of the smallest of those.
+MAX_DOMAINS = 40000
 NEVER = {"reddit.com", "www.reddit.com", "old.reddit.com", "x.com", "twitter.com", "github.com", "google.com"}
 
 
@@ -84,41 +86,68 @@ def collect():
     return found, problems
 
 
-def read_list(path):
+WILDCARD = re.compile(r"^\|\|[a-z0-9.-]*\*[a-z0-9.*-]*\^$")
+
+
+def read_rules(path):
+    """(domains, wildcard rules) from a file of ||domain^ lines, bare domains and ||name*^ wildcards.
+    Comments (! or #) and anything else are ignored."""
+    domains, wild = [], set()
     try:
-        return [host(l.split("#")[0]) for l in open(path, encoding="utf-8") if host(l.split("#")[0])]
+        lines = open(path, encoding="utf-8").read().splitlines()
     except FileNotFoundError:
-        return []
+        return domains, wild
+    for l in lines:
+        l = l.strip().lower()
+        if not l or l[0] in "!#":
+            continue
+        if WILDCARD.match(l):
+            wild.add(l)
+            continue
+        m = re.match(r"^\|\|([^\^$*]+)\^$", l)
+        h = host(m.group(1) if m else l.split("#")[0])
+        if h:
+            domains.append(h)
+    return domains, wild
 
 
 def main():
     found, problems = collect()
-    for h in read_list("extra.txt"):
-        found.setdefault(h, "extra")
-    for h in read_list("allow.txt"):
-        found.pop(h, None)
-    # keep anything already listed: instances go offline and come back, and a source outage
+    extra, rules = read_rules("extra.txt")
+    for h in extra:
+        found[h] = "extra"                       # hand-added entries are static: never trimmed
+    # keep anything already published: instances go offline and come back, and a source outage
     # should never shrink the list
-    for h in read_list("domains.txt"):
+    for h in read_rules("blocklist.txt")[0]:
         found.setdefault(h, "kept")
+    for h in read_rules("allow.txt")[0]:         # allow.txt wins over everything, applied last
+        found.pop(h, None)
+    # enforce the cap: drop entries no source lists any more first, then source entries; never extra.txt
+    if len(found) > MAX_DOMAINS:
+        n_extra = sum(1 for g in found.values() if g == "extra")
+        if n_extra > MAX_DOMAINS:
+            sys.exit("extra.txt alone has %d domains, over the cap of %d: shorten it or raise MAX_DOMAINS" % (n_extra, MAX_DOMAINS))
+        for group in ("kept", "x", "reddit"):
+            for h in sorted(h for h, g in found.items() if g == group):
+                if len(found) <= MAX_DOMAINS:
+                    break
+                del found[h]
+        problems.append("list trimmed to the cap of %d domains" % MAX_DOMAINS)
     domains = sorted(found, key=lambda h: h.split(".")[::-1])
+    rules = sorted(rules)
     if len(domains) < 10:
         sys.exit("refusing to write a near-empty list (%d domains); problems: %s" % (len(domains), problems))
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    head = ["Reddit and X/Twitter mirror domains", "Updated: " + stamp, "Entries: %d" % len(domains)]
+    head = ["Reddit and X/Twitter mirror domains", "Updated: " + stamp, "Entries: %d (cap %d)" % (len(domains), MAX_DOMAINS)]
     with open("blocklist.txt", "w", encoding="utf-8") as f:
         f.write("".join("! %s\n" % h for h in ["Title: Reddit and X mirror blocklist"] + head[1:]))
-        f.write("".join("||%s^\n" % d for d in domains))
-    with open("hosts.txt", "w", encoding="utf-8") as f:
-        f.write("".join("# %s\n" % h for h in head) + "".join("0.0.0.0 %s\n" % d for d in domains))
-    with open("domains.txt", "w", encoding="utf-8") as f:
-        f.write("".join("%s\n" % d for d in domains))
+        f.write("".join("%s\n" % r for r in rules) + "".join("||%s^\n" % d for d in domains))
     by = {}
     for g in found.values():
         by[g] = by.get(g, 0) + 1
-    print("%d domains %s" % (len(domains), by))
+    print("%d domains %s, %d wildcard rules" % (len(domains), by, len(rules)))
     for p in problems:
-        print("WARNING source failed:", p)
+        print("WARNING:", p)
 
 
 if __name__ == "__main__":
