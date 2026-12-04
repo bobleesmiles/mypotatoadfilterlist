@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Builds an AdGuard Home blocklist of public Reddit and X/Twitter mirror (alternative front-end) domains.
+"""Builds an AdGuard Home blocklist of public mirrors (alternative front-ends) for social media sites:
+Reddit, X/Twitter, YouTube, TikTok, Instagram, Twitch, Pinterest, Tumblr, Imgur, Pixiv and others.
 
 Sources are the instance lists the front-end projects publish themselves, plus extra.txt (hand-added
 rules). Output is one file, blocklist.txt, in AdGuard syntax (||example.com^).
@@ -18,9 +19,27 @@ SOURCES = {
     "farside": "https://raw.githubusercontent.com/benbusby/farside/main/services.json",
     "nitter_status": "https://status.d420.de/api/v1/instances",
 }
-# front-end names (as the sources call them) that mirror Reddit or X/Twitter
-REDDIT = {"redlib", "libreddit", "teddit"}
-TWITTER = {"nitter", "shitter"}
+# Alternative front-ends to block, by the site they mirror. Names are the ones the sources use
+# (compared case-insensitively). Front-ends for search, translation, wikis, code hosting, Q&A for
+# programmers and the like are deliberately left out.
+CATEGORIES = {
+    "reddit": {"redlib", "libreddit", "teddit"},
+    "x": {"nitter", "shitter"},
+    "youtube": {"invidious", "materialious", "piped", "pipedmaterial", "viewtube", "cloudtube", "poketube", "hyperpipe"},
+    "tiktok": {"proxitok"},
+    "instagram": {"kittygram", "proxigram"},
+    "twitch": {"safetwitch", "twineo"},
+    "pinterest": {"binternet", "painterest"},
+    "tumblr": {"priviblur"},
+    "imgur": {"rimgo"},
+    "pixiv": {"pixivfe", "vixipy", "litexiv"},
+    "deviantart": {"skunkyart"},
+    "quora": {"quetre"},
+    "medium": {"scribe", "libmedium"},
+    "video-other": {"librarian", "koub"},
+    "imageboards": {"gelbooru-go", "booruview"},
+}
+GROUP = {name: cat for cat, names in CATEGORIES.items() for name in names}
 DOMAIN = re.compile(r"^(?=.{4,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$")
 # never block these even if a source lists them (a bad upstream entry must not take out a real site)
 # Size cap. Common ad/adult blocklists hold roughly 80,000-200,000 entries (StevenBlack hosts ~80k,
@@ -29,10 +48,14 @@ MAX_DOMAINS = 40000
 NEVER = {"reddit.com", "www.reddit.com", "old.reddit.com", "x.com", "twitter.com", "github.com", "google.com"}
 
 
-def fetch(url):
+def fetch_text(url):
     req = urllib.request.Request(url, headers={"User-Agent": "mirror-blocklist"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode("utf-8", "replace"))
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def fetch(url):
+    return json.loads(fetch_text(url))
 
 
 def host(x):
@@ -40,7 +63,7 @@ def host(x):
     if not isinstance(x, str):
         return None
     h = re.sub(r"^[a-z]+://", "", x.strip().lower()).split("/")[0].split(":")[0].strip(".")
-    if h.endswith((".onion", ".i2p", ".loki")) or not DOMAIN.match(h):
+    if h.endswith((".onion", ".i2p", ".loki", ".ygg")) or not DOMAIN.match(h):
         return None
     return h
 
@@ -73,12 +96,12 @@ def collect():
                 add("reddit", (i.get("url") for i in d.get("instances", [])))
             elif name == "libredirect":
                 for k, v in d.items():
-                    if k in REDDIT | TWITTER:
-                        add("reddit" if k in REDDIT else "x", walk(v))
+                    if k.lower() in GROUP:
+                        add(GROUP[k.lower()], walk(v))
             elif name == "farside":
                 for s in d:
-                    if s.get("type") in REDDIT | TWITTER:
-                        add("reddit" if s["type"] in REDDIT else "x", s.get("instances", []) + [s.get("fallback")])
+                    if str(s.get("type", "")).lower() in GROUP:
+                        add(GROUP[s["type"].lower()], s.get("instances", []) + [s.get("fallback")])
             elif name == "nitter_status":
                 add("x", (i.get("domain") or i.get("url") for i in d.get("hosts", [])))
         except Exception as e:  # one dead source must not empty the list
@@ -127,7 +150,7 @@ def main():
         n_extra = sum(1 for g in found.values() if g == "extra")
         if n_extra > MAX_DOMAINS:
             sys.exit("extra.txt alone has %d domains, over the cap of %d: shorten it or raise MAX_DOMAINS" % (n_extra, MAX_DOMAINS))
-        for group in ("kept", "x", "reddit"):
+        for group in ["kept"] + sorted(CATEGORIES, reverse=True):
             for h in sorted(h for h, g in found.items() if g == group):
                 if len(found) <= MAX_DOMAINS:
                     break
@@ -138,7 +161,7 @@ def main():
     if len(domains) < 10:
         sys.exit("refusing to write a near-empty list (%d domains); problems: %s" % (len(domains), problems))
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    head = ["Reddit and X/Twitter mirror domains", "Updated: " + stamp, "Entries: %d (cap %d)" % (len(domains), MAX_DOMAINS)]
+    head = ["Social media mirror domains", "Updated: " + stamp, "Entries: %d (cap %d)" % (len(domains), MAX_DOMAINS)]
     body = "".join("%s\n" % r for r in rules) + "".join("||%s^\n" % d for d in domains)
     try:
         old = "".join(l for l in open("blocklist.txt", encoding="utf-8") if not l.startswith("!"))
@@ -150,7 +173,7 @@ def main():
         # rewrite (and bump the Updated line) only when the rules themselves change, so the
         # repo gets a commit per real change instead of one per day
         with open("blocklist.txt", "w", encoding="utf-8") as f:
-            f.write("".join("! %s\n" % h for h in ["Title: Reddit and X mirror blocklist"] + head[1:]) + body)
+            f.write("".join("! %s\n" % h for h in ["Title: Social media mirror blocklist"] + head[1:]) + body)
     by = {}
     for g in found.values():
         by[g] = by.get(g, 0) + 1
