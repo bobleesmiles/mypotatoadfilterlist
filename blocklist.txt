@@ -1,21 +1,31 @@
 ! Title: Social media mirror blocklist
-! Updated: 2026-12-04 07:16 UTC
-! Entries: 1931 (cap 40000)
+! Updated: 2026-12-04 07:52 UTC
+! Entries: 1988 (cap 40000)
+/(^|\.)(story|stories)-?(view|anon|sav|down|ig|insta)/
+/(^|\.)insta(gram)?-?(view|stalk|stor|anon|sav|down|peek|nav)/
+/eddit/$denyallow=reddit.com|redditstatic.com|redditmedia.com|redditinc.com|reddithelp.com|fastly.net
 ||141jav*^
 ||7mmtv*^
 ||anonyig*^
+||asianboji*^
 ||avmoo*^
 ||avsee*^
 ||bamtoki*^
+||bibliogram.*^
 ||bunkr*^
+||candyboji*^
 ||coomer*^
 ||cyberdrop*^
 ||doodstream*^
 ||dumpor*^
+||eddrit.*^
 ||fapello*^
+||fedinsfw.*^
 ||filemoon*^
 ||greatfon*^
+||hanboji*^
 ||imginn*^
+||invidious.*^
 ||jable*^
 ||jav321*^
 ||javbus*^
@@ -30,36 +40,56 @@
 ||javtiful*^
 ||kbj*^
 ||kissjav*^
+||kittygram.*^
 ||koreanbj*^
 ||koreanpornmovie*^
 ||leakedzone*^
+||lemmynsfw.*^
+||libreddit.*^
+||livevods*^
 ||missav*^
 ||mixdrop*^
 ||mollygram*^
+||nitter.*^
 ||njav*^
 ||nudostar*^
 ||onejav*^
+||peekvault.*^
+||photon-reddit*^
 ||picnob*^
 ||picnobi*^
 ||picuki*^
 ||pikuki*^
+||piped.*^
 ||pixeldrain*^
 ||pixnoll*^
 ||pixnoy*^
 ||pixwox*^
+||proxigram.*^
+||proxitok.*^
+||redditp.*^
+||redlib.*^
+||redreap.*^
+||resavr.*^
+||rimgo.*^
 ||saint2*^
+||scrolldrop.*^
 ||sehuatang*^
 ||sextb*^
 ||simpcity*^
 ||smihub*^
 ||sogirl*^
 ||storiesig*^
+||streamrecorder*^
 ||streamtape*^
 ||streamwish*^
 ||supjav*^
+||teddit.*^
 ||thothub*^
 ||tikvib*^
 ||tktube*^
+||troddit.*^
+||vodlabs*^
 ||yadong*^
 ||yasyadong*^
 ||bunkr.ac^
@@ -262,8 +292,10 @@
 ||bunkr.ax^
 ||simpcity.ax^
 ||hoo.be^
+||yewtu.be^
 ||javsee.bid^
 ||campsite.bio^
+||linkr.bio^
 ||lnk.bio^
 ||picuki.biz^
 ||pixnoy.biz^
@@ -294,6 +326,7 @@
 ||greatfon.cc^
 ||redlib.hbubli.cc^
 ||imginn.cc^
+||instabio.cc^
 ||k2s.cc^
 ||keep2share.cc^
 ||lost-skunk.cc^
@@ -309,6 +342,7 @@
 ||snapinsta.cc^
 ||storiesig.cc^
 ||streamtape.cc^
+||taplink.cc^
 ||tikvib.cc^
 ||bg.vern.cc^
 ||lbry.vern.cc^
@@ -393,6 +427,7 @@
 ||quetre.private.coffee^
 ||redlib.private.coffee^
 ||1fichier.com^
+||4khd.com^
 ||4kinsta.com^
 ||4kstogram.com^
 ||afreeca.com^
@@ -410,6 +445,8 @@
 ||anonymousinstagram.com^
 ||anonymousinstagramviewer.com^
 ||anonystoryviewer.com^
+||asianviralhub.com^
+||baidu.com^
 ||bayfiles.com^
 ||bellazon.com^
 ||forum.bellazon.com^
@@ -420,6 +457,7 @@
 ||biliintl.com^
 ||bjkorean.com^
 ||booruview.com^
+||search.brave.com^
 ||candyboji.com^
 ||caribbeancom.com^
 ||nitter.catsarch.com^
@@ -429,6 +467,7 @@
 ||d0000d.com^
 ||d000d.com^
 ||r.darrennathanael.com^
+||dcinside.com^
 ||ddownload.com^
 ||dirtyship.com^
 ||dolphinradar.com^
@@ -444,6 +483,7 @@
 ||embedspecial.com^
 ||erome.com^
 ||fansmetrics.com^
+||fantrie.com^
 ||fapachi.com^
 ||fapello.com^
 ||fapeza.com^
@@ -454,10 +494,15 @@
 ||fastsave.com^
 ||adult.contents.fc2.com^
 ||video.fc2.com^
+||federotica.com^
 ||fikper.com^
+||fixupx.com^
+||fixvx.com^
+||fmkorea.com^
 ||followspy.com^
 ||foltracker.com^
 ||fssquad.com^
+||fxtwitter.com^
 ||gifdeliverynetwork.com^
 ||glassagram.com^
 ||grabreel.com^
@@ -501,6 +546,7 @@
 ||imgbox.com^
 ||imgchest.com^
 ||imginn.com^
+||imgsed.com^
 ||incogsnoo.com^
 ||indown.com^
 ||inflact.com^
@@ -577,8 +623,11 @@
 ||quetre.marcopisco.com^
 ||megastory.com^
 ||modelarea.com^
+||mojeek.com^
 ||mollygram.com^
 ||mystalk.com^
+||chzzk.naver.com^
+||search.naver.com^
 ||navigationinsta.com^
 ||neeter.com^
 ||nitter.netbub.com^
@@ -599,6 +648,7 @@
 ||r.opnxng.com^
 ||tb.opnxng.com^
 ||tt.opnxng.com^
+||panoptikos.com^
 ||pathsocial.com^
 ||peekghost.com^
 ||peekstories.com^
@@ -618,6 +668,7 @@
 ||pixnoll.com^
 ||pixnoy.com^
 ||pixwox.com^
+||popkontv.com^
 ||nitter.privacyredirect.com^
 ||proxigram.privacyredirect.com^
 ||quetre.privacyredirect.com^
@@ -631,6 +682,7 @@
 ||redlib-1.privadency.com^
 ||safetwitch.privadency.com^
 ||pvstory.com^
+||qwant.com^
 ||r18.com^
 ||nitter.r4fo.com^
 ||proxitok.r4fo.com^
@@ -660,6 +712,7 @@
 ||reelssave.com^
 ||reelstorysaver.com^
 ||removeddit.com^
+||reveddit.com^
 ||rmgur.com^
 ||rl.rootdo.com^
 ||rumble.com^
@@ -672,6 +725,7 @@
 ||savereels.com^
 ||savestories.com^
 ||savevid.com^
+||scrolller.com^
 ||seeig.com^
 ||bibliogram.sethforprivacy.com^
 ||teddit.sethforprivacy.com^
@@ -687,6 +741,7 @@
 ||socialmediagirls.com^
 ||forums.socialmediagirls.com^
 ||socialprofiler.com^
+||sogou.com^
 ||sooplive.com^
 ||sotwe.com^
 ||speakrj.com^
@@ -695,6 +750,7 @@
 ||stalkture.com^
 ||anaimg.starbeamrainbowlabs.com^
 ||starngage.com^
+||startpage.com^
 ||statusdownloader.com^
 ||stealthgram.com^
 ||stealthpeek.com^
@@ -718,6 +774,7 @@
 ||streamtape.com^
 ||streamwish.com^
 ||reddit.stuehieyr.com^
+||swisscows.com^
 ||teddit.com^
 ||televzr.com^
 ||tezfiles.com^
@@ -734,9 +791,11 @@
 ||tokyo-hot.com^
 ||toolzu.com^
 ||trackalytics.com^
+||ttinglive.com^
 ||turboimagehost.com^
 ||twexit.com^
 ||twiiit.com^
+||twittpr.com^
 ||twstalker.com^
 ||unddit.com^
 ||uploadgig.com^
@@ -745,13 +804,19 @@
 ||viewigstory.com^
 ||viewinsta.com^
 ||viewinstagram.com^
+||vodarchive.com^
+||vxtwitter.com^
 ||watchinstagram.com^
 ||workupload.com^
 ||rimgo.wuemeli.com^
 ||xbunkr.com^
 ||xcancel.com^
+||xfixup.com^
 ||xnologin.com^
+||search.yahoo.com^
+||images.search.yahoo.com^
 ||yandex.com^
+||yep.com^
 ||bunkr.cr^
 ||coomer.cr^
 ||cyberdrop.cr^
@@ -844,6 +909,7 @@
 ||kemono.gift^
 ||libreddit.domain.glass^
 ||teddit.domain.glass^
+||translate.goog^
 ||jav.guru^
 ||anonyig.icu^
 ||dumpor.icu^
@@ -941,6 +1007,7 @@
 ||fastsave.io^
 ||followspy.io^
 ||foltracker.io^
+||ihsoyct.github.io^
 ||glassagram.io^
 ||gofile.io^
 ||grabreel.io^
@@ -1044,6 +1111,7 @@
 ||pixnoll.io^
 ||pixnoy.io^
 ||pixwox.io^
+||pullpush.io^
 ||pvstory.io^
 ||recentfollow.io^
 ||recentlyfollowed.io^
@@ -1110,9 +1178,14 @@
 ||teddit.it^
 ||dmm.co.jp^
 ||odysee.076.ne.jp^
+||msha.ke^
 ||afreecatv.co.kr^
+||flextv.co.kr^
+||inpock.co.kr^
+||pandalive.co.kr^
 ||soop.co.kr^
 ||sooplive.co.kr^
+||winktv.co.kr^
 ||bunkr.la^
 ||dood.la^
 ||jav.land^
@@ -1122,9 +1195,12 @@
 ||dood.li^
 ||proxigram.kyun.li^
 ||anonyig.link^
+||bio.link^
 ||dumpor.link^
 ||farside.link^
 ||imginn.link^
+||inpk.link^
+||lit.link^
 ||mollygram.link^
 ||picnob.link^
 ||picuki.link^
@@ -1132,6 +1208,7 @@
 ||pixwox.link^
 ||tikvib.link^
 ||anonyig.live^
+||arca.live^
 ||dumpor.live^
 ||greatfon.live^
 ||imginn.live^
@@ -1153,6 +1230,7 @@
 ||rimgo.projectsegfau.lt^
 ||teddit.projectsegfau.lt^
 ||kg.lus.lu^
+||litt.ly^
 ||bird.makeup^
 ||anonyig.me^
 ||redlib.baczek.me^
@@ -1169,6 +1247,7 @@
 ||fboom.me^
 ||grabreel.me^
 ||greatfon.me^
+||heylink.me^
 ||iganony.me^
 ||igram.me^
 ||igwatcher.me^
@@ -1179,6 +1258,8 @@
 ||instanavigation.me^
 ||instapv.me^
 ||klupt.me^
+||likey.me^
+||link.me^
 ||megastory.me^
 ||nitter.miningtcup.me^
 ||redlib.miningtcup.me^
@@ -1205,6 +1286,7 @@
 ||storistalker.me^
 ||storygrab.me^
 ||storyinsta.me^
+||t.me^
 ||tikvib.me^
 ||que.wilbvr.me^
 ||bunkr.media^
@@ -1231,6 +1313,7 @@
 ||bigbangram.net^
 ||biliapi.net^
 ||pb.cleberg.net^
+||search.daum.net^
 ||dolphinradar.net^
 ||downloadgram.net^
 ||downloadinstagram.net^
@@ -1500,6 +1583,7 @@
 ||dumpoir.org^
 ||dumpor.org^
 ||easycomment.org^
+||ecosia.org^
 ||hp.iqbalrifai.eu.org^
 ||libreddit.eu.org^
 ||fastdl.org^
@@ -1732,6 +1816,7 @@
 ||sukebei.nyaa.si^
 ||reddit.owo.si^
 ||anonyig.site^
+||bio.site^
 ||bunkr.site^
 ||dumpor.site^
 ||greatfon.site^
@@ -1815,6 +1900,7 @@
 ||greatfon.to^
 ||imginn.to^
 ||imx.to^
+||likey.to^
 ||mixdrop.to^
 ||mollygram.to^
 ||nsfw247.to^
@@ -1924,6 +2010,7 @@
 ||picuki.website^
 ||pixnoy.website^
 ||dood.wf^
+||namu.wiki^
 ||anonyig.world^
 ||dumpor.world^
 ||greatfon.world^
