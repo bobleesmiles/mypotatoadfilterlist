@@ -1,5 +1,5 @@
 ! Title: Reddit and X mirror blocklist
-! Updated: 2026-12-04 06:58 UTC
+! Updated: 2026-12-04 07:01 UTC
 ! Entries: 1571 (cap 40000)
 ||anonyig*^
 ||bunkr*^
