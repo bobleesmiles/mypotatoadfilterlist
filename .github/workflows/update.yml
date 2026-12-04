@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: "17 3 * * *"   # daily
   workflow_dispatch:
+  push:
+    paths: ["extra.txt", "allow.txt", "build.py"]
 permissions:
   contents: write
 jobs:

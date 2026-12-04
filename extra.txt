@@ -1789,3 +1789,103 @@
 ||javmenu.com^
 ||javplayer.org^
 ||javsee.bid^
+! --- Name-prefix wildcards ---
+||asianboji*^
+||candyboji*^
+||hanboji*^
+! --- Korean streaming and fan platforms ---
+||ttinglive.com^
+||flextv.co.kr^
+||pandalive.co.kr^
+||popkontv.com^
+||chzzk.naver.com^
+||fantrie.com^
+||likey.to^
+||likey.me^
+||asianviralhub.com^
+||4khd.com^
+! --- Stream recording archives ---
+||streamrecorder*^
+||livevods*^
+||vodarchive.com^
+||vodlabs*^
+! --- Korean boards ---
+||arca.live^
+||dcinside.com^
+||fmkorea.com^
+||namu.wiki^
+! --- Link hubs ---
+||inpock.co.kr^
+||inpk.link^
+||litt.ly^
+||lit.link^
+||taplink.cc^
+||instabio.cc^
+||msha.ke^
+||bio.site^
+||bio.link^
+! --- Bypass routes and viewers ---
+||translate.goog^
+||scrolller.com^
+||t.me^
+||yewtu.be^
+||fxtwitter.com^
+||fixupx.com^
+||twittpr.com^
+||xfixup.com^
+||vxtwitter.com^
+||fixvx.com^
+||imgsed.com^
+! --- Reddit: catch-all for look-alike hostnames (fastly.net is Reddit's own CDN alias) ---
+/eddit/$denyallow=reddit.com|redditstatic.com|redditmedia.com|redditinc.com|reddithelp.com|fastly.net
+! --- Reddit archives and undelete tools ---
+||pullpush.io^
+||photon-reddit*^
+||reveddit.com^
+||ihsoyct.github.io^
+||resavr.*^
+||peekvault.*^
+||redreap.*^
+! --- Reddit alt clients and image viewers ---
+||eddrit.*^
+||troddit.*^
+||scrolldrop.*^
+||panoptikos.com^
+||redditp.*^
+! --- Lemmy NSFW ---
+||lemmynsfw.*^
+||fedinsfw.*^
+||federotica.com^
+! --- Front-end wildcards (catch new instances) ---
+||redlib.*^
+||libreddit.*^
+||teddit.*^
+||nitter.*^
+||rimgo.*^
+||proxigram.*^
+||kittygram.*^
+||bibliogram.*^
+||invidious.*^
+||piped.*^
+||proxitok.*^
+/(^|\.)insta(gram)?-?(view|stalk|stor|anon|sav|down|peek|nav)/
+/(^|\.)(story|stories)-?(view|anon|sav|down|ig|insta)/
+! --- Search engines with no enforceable SafeSearch ---
+||search.naver.com^
+||search.daum.net^
+||search.brave.com^
+||startpage.com^
+||search.yahoo.com^
+||images.search.yahoo.com^
+||baidu.com^
+||sogou.com^
+||qwant.com^
+||ecosia.org^
+||mojeek.com^
+||swisscows.com^
+||yep.com^
+! --- Unverified hostnames (harmless if wrong) ---
+||winktv.co.kr^
+||linkr.bio^
+||link.me^
+||heylink.me^

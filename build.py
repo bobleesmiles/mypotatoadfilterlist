@@ -5,7 +5,8 @@ Reddit, X/Twitter, YouTube, TikTok, Instagram, Twitch, Pinterest, Tumblr, Imgur,
 Sources are the instance lists the front-end projects publish themselves, plus extra.txt (hand-added
 rules). Output is one file, blocklist.txt, in AdGuard syntax (||example.com^).
 
-extra.txt   rules to add by hand: ||example.com^, a bare domain, or a wildcard such as ||name*^
+extra.txt   rules to add by hand: ||example.com^, a bare domain, a wildcard such as ||name*^,
+            or a hostname regex such as /pattern/ (optionally with $denyallow=a.com|b.com)
 allow.txt   domains to keep out
 
 Standard library only.
@@ -109,6 +110,7 @@ def collect():
     return found, problems
 
 
+REGEX_RULE = re.compile(r"^/.+/(\$denyallow=[a-z0-9.|-]+)?$")
 WILDCARD = re.compile(r"^\|\|[a-z0-9.-]*\*[a-z0-9.*-]*\^$")
 
 
@@ -121,9 +123,17 @@ def read_rules(path):
     except FileNotFoundError:
         return domains, wild
     for l in lines:
-        l = l.strip().lower()
+        l = l.strip()
         if not l or l[0] in "!#":
             continue
+        if REGEX_RULE.match(l):                  # /regex/ rules pass through untouched (case matters)
+            try:
+                re.compile(l[1:l.rindex("/")])
+                wild.add(l)
+            except re.error:
+                print("WARNING: skipped invalid regex rule:", l)
+            continue
+        l = l.lower()
         if WILDCARD.match(l):
             wild.add(l)
             continue
