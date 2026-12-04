@@ -470,7 +470,6 @@
 ||pixnoll.com^
 ||pixnoy.com^
 ||pixwox.com^
-||nitter.privacyredirect.com^
 ||proxigram.privacyredirect.com^
 ||redlib.privacyredirect.com^
 ||redlib.privadency.com^

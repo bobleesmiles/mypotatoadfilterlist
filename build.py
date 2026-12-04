@@ -139,9 +139,18 @@ def main():
         sys.exit("refusing to write a near-empty list (%d domains); problems: %s" % (len(domains), problems))
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     head = ["Reddit and X/Twitter mirror domains", "Updated: " + stamp, "Entries: %d (cap %d)" % (len(domains), MAX_DOMAINS)]
-    with open("blocklist.txt", "w", encoding="utf-8") as f:
-        f.write("".join("! %s\n" % h for h in ["Title: Reddit and X mirror blocklist"] + head[1:]))
-        f.write("".join("%s\n" % r for r in rules) + "".join("||%s^\n" % d for d in domains))
+    body = "".join("%s\n" % r for r in rules) + "".join("||%s^\n" % d for d in domains)
+    try:
+        old = "".join(l for l in open("blocklist.txt", encoding="utf-8") if not l.startswith("!"))
+    except FileNotFoundError:
+        old = None
+    if body == old:
+        print("no change to the rules; blocklist.txt left as it is")
+    else:
+        # rewrite (and bump the Updated line) only when the rules themselves change, so the
+        # repo gets a commit per real change instead of one per day
+        with open("blocklist.txt", "w", encoding="utf-8") as f:
+            f.write("".join("! %s\n" % h for h in ["Title: Reddit and X mirror blocklist"] + head[1:]) + body)
     by = {}
     for g in found.values():
         by[g] = by.get(g, 0) + 1
