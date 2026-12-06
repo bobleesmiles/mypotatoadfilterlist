@@ -1927,3 +1927,13 @@
 ||r.madreyk.xyz^
 ||r.meowing.de^
 ||r.c7.ee^
+! --- Second pass: found via indexed /info and /settings pages, fork lists, operator sub-hosts ---
+||lr.*.psf.lt^
+||r.kot.pink^
+||r.0x.gs^
+||r.asir.dev^
+||red.spess.net^
+||r.home.koptein.de^
+||ribbit.notsparkable.org^
+||lr.eu.psf.lt^
+||lr.in.psf.lt^
