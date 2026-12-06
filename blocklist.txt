@@ -1,6 +1,6 @@
 ! Title: Social media mirror blocklist
-! Updated: 2026-12-06 19:34 UTC
-! Entries: 2023 (cap 40000)
+! Updated: 2026-12-06 20:01 UTC
+! Entries: 2031 (cap 40000)
 /(^|\.)(story|stories)-?(view|anon|sav|down|ig|insta)/
 /(^|\.)insta(gram)?-?(view|stalk|stor|anon|sav|down|peek|nav)/
 /eddit/$denyallow=reddit.com|redditstatic.com|redditmedia.com|redditinc.com|reddithelp.com|fastly.net
@@ -47,6 +47,7 @@
 ||lemmynsfw.*^
 ||libreddit.*^
 ||livevods*^
+||lr.*.psf.lt^
 ||missav*^
 ||mixdrop*^
 ||mollygram*^
@@ -848,6 +849,7 @@
 ||redlib.privacy.com.de^
 ||d420.de^
 ||teddit.ggc-project.de^
+||r.home.koptein.de^
 ||libreddit.de^
 ||kg.meowing.de^
 ||r.meowing.de^
@@ -864,6 +866,7 @@
 ||redlib.4o1x5.dev^
 ||rimgo.4o1x5.dev^
 ||safetwitch.4o1x5.dev^
+||r.asir.dev^
 ||libreddit.diffraction.dev^
 ||dumpor.dev^
 ||lr-808.fly.dev^
@@ -922,6 +925,7 @@
 ||libreddit.domain.glass^
 ||teddit.domain.glass^
 ||translate.goog^
+||r.0x.gs^
 ||jav.guru^
 ||lr.oversold.host^
 ||anonyig.icu^
@@ -1244,6 +1248,8 @@
 ||quetre.projectsegfau.lt^
 ||rimgo.projectsegfau.lt^
 ||teddit.projectsegfau.lt^
+||lr.eu.psf.lt^
+||lr.in.psf.lt^
 ||kg.lus.lu^
 ||litt.ly^
 ||bird.makeup^
@@ -1505,6 +1511,7 @@
 ||snapsave.net^
 ||snoopreport.net^
 ||socialprofiler.net^
+||red.spess.net^
 ||spyfollr.net^
 ||sssinstagram.net^
 ||stalkture.net^
@@ -1673,6 +1680,7 @@
 ||mollygram.org^
 ||mystalk.org^
 ||navigationinsta.org^
+||ribbit.notsparkable.org^
 ||peekghost.org^
 ||peekviewer.org^
 ||phun.org^
@@ -1770,6 +1778,7 @@
 ||telegra.ph^
 ||erome.pics^
 ||fapello.pics^
+||r.kot.pink^
 ||redlib.tux.pizza^
 ||bunkr.pk^
 ||saint2.pk^
