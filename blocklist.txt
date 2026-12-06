@@ -1,6 +1,6 @@
 ! Title: Social media mirror blocklist
-! Updated: 2026-12-04 07:52 UTC
-! Entries: 1988 (cap 40000)
+! Updated: 2026-12-06 19:34 UTC
+! Entries: 2023 (cap 40000)
 /(^|\.)(story|stories)-?(view|anon|sav|down|ig|insta)/
 /(^|\.)insta(gram)?-?(view|stalk|stor|anon|sav|down|peek|nav)/
 /eddit/$denyallow=reddit.com|redditstatic.com|redditmedia.com|redditinc.com|reddithelp.com|fastly.net
@@ -68,6 +68,7 @@
 ||proxigram.*^
 ||proxitok.*^
 ||redditp.*^
+||redlib*^
 ||redlib.*^
 ||redreap.*^
 ||resavr.*^
@@ -346,6 +347,7 @@
 ||tikvib.cc^
 ||bg.vern.cc^
 ||lbry.vern.cc^
+||lr.vern.cc^
 ||md.vern.cc^
 ||qr.vern.cc^
 ||quora.vern.cc^
@@ -353,6 +355,7 @@
 ||td.vern.cc^
 ||ttv.vern.cc^
 ||nitter.xitter.cc^
+||lr.rfl890.cf^
 ||cyberdrop.ch^
 ||mixdrop.ch^
 ||pixiv.perennialte.ch^
@@ -373,6 +376,7 @@
 ||pixwox.click^
 ||anonyig.cloud^
 ||dumpor.cloud^
+||red.floppa.cloud^
 ||greatfon.cloud^
 ||imginn.cloud^
 ||mollygram.cloud^
@@ -410,6 +414,7 @@
 ||mixdrop.co^
 ||mixdrp.co^
 ||mollygram.co^
+||r.nthn.co^
 ||picnob.co^
 ||picnobi.co^
 ||picuki.co^
@@ -845,6 +850,7 @@
 ||teddit.ggc-project.de^
 ||libreddit.de^
 ||kg.meowing.de^
+||r.meowing.de^
 ||shi.meowing.de^
 ||imgur.nerdvpn.de^
 ||invidious.nerdvpn.de^
@@ -860,10 +866,12 @@
 ||safetwitch.4o1x5.dev^
 ||libreddit.diffraction.dev^
 ||dumpor.dev^
+||lr-808.fly.dev^
 ||hp.ggtyler.dev^
 ||lr.ggtyler.dev^
 ||imginn.dev^
 ||mollygram.dev^
+||lr.odyssey346.dev^
 ||nitterts.pages.dev^
 ||picnob.dev^
 ||picuki.dev^
@@ -874,9 +882,11 @@
 ||dropzap.digital^
 ||picuki.download^
 ||pixnoy.download^
+||r.c7.ee^
 ||linktr.ee^
 ||proxitok.pabloferreiro.es^
 ||imgur.artemislena.eu^
+||lr.artemislena.eu^
 ||red.artemislena.eu^
 ||reddit.artemislena.eu^
 ||tok.artemislena.eu^
@@ -905,12 +915,15 @@
 ||stape.fun^
 ||tikvib.fun^
 ||teddit.xbdm.fun^
+||r.walkx.fyi^
+||rl.maep.gay^
 ||r.naa.gg^
 ||kemono.gift^
 ||libreddit.domain.glass^
 ||teddit.domain.glass^
 ||translate.goog^
 ||jav.guru^
+||lr.oversold.host^
 ||anonyig.icu^
 ||dumpor.icu^
 ||greatfon.icu^
@@ -1175,6 +1188,7 @@
 ||libredd.it^
 ||nitter.it^
 ||storieanonimo.it^
+||tedd.it^
 ||teddit.it^
 ||dmm.co.jp^
 ||odysee.076.ne.jp^
@@ -1223,6 +1237,7 @@
 ||redlib.bunk.lol^
 ||reddit.lol^
 ||cringe.seitan-ayoub.lol^
+||lr.seitan-ayoub.lol^
 ||thothub.lol^
 ||hyperpipe.projectsegfau.lt^
 ||libreddit.projectsegfau.lt^
@@ -1290,11 +1305,13 @@
 ||tikvib.me^
 ||que.wilbvr.me^
 ||bunkr.media^
+||lr.stilic.ml^
 ||picuki.mobi^
 ||tube.cadence.moe^
 ||catbox.moe^
 ||files.catbox.moe^
 ||litterbox.catbox.moe^
+||lr.cowfee.moe^
 ||lr.ptr.moe^
 ||thothub.mx^
 ||picuki.name^
@@ -1426,6 +1443,7 @@
 ||klupt.net^
 ||redlib.kuuro.net^
 ||rg.kuuro.net^
+||r.lanklow.net^
 ||libreddit.net^
 ||listeamed.net^
 ||megastory.net^
@@ -1544,6 +1562,8 @@
 ||bunkr.nu^
 ||mega.co.nz^
 ||mega.nz^
+||lr.aeong.one^
+||rl.awy.one^
 ||ig.floppa.one^
 ||kittygram.kareem.one^
 ||nitter.kareem.one^
@@ -1567,6 +1587,7 @@
 ||storiesig.online^
 ||tikvib.online^
 ||actris.org^
+||r.ahwx.org^
 ||anonstories.org^
 ||anonyig.org^
 ||anonymousig.org^
@@ -1580,6 +1601,7 @@
 ||bunkrrr.org^
 ||downloadgram.org^
 ||dropzap.org^
+||lbr.frail.duckdns.org^
 ||dumpoir.org^
 ||dumpor.org^
 ||easycomment.org^
@@ -1720,6 +1742,7 @@
 ||gram.utilibre.org^
 ||redlib.utilibre.org^
 ||view-ig-story.org^
+||r.walkx.org^
 ||cringe.whateveritworks.org^
 ||questions.whateveritworks.org^
 ||xcancel.org^
@@ -1779,6 +1802,7 @@
 ||teddit.nautolan.racing^
 ||dood.re^
 ||ask.habedieeh.re^
+||snoo.habedieeh.re^
 ||tok.habedieeh.re^
 ||redlib.kittywi.re^
 ||bunkr.red^
@@ -1804,6 +1828,7 @@
 ||rimgo.darkness.services^
 ||safetwitch.darkness.services^
 ||scribe.nixnet.services^
+||r.darklab.sh^
 ||dood.sh^
 ||piped-material.ftp.sh^
 ||javfree.sh^
@@ -1870,6 +1895,7 @@
 ||coomer.su^
 ||cyberfile.su^
 ||fapello.su^
+||rd.jae.su^
 ||jpg1.su^
 ||jpg2.su^
 ||jpg3.su^
@@ -1884,12 +1910,15 @@
 ||mixdrop.sx^
 ||voe.sx^
 ||vixipy.kogasa.tatar^
+||rd.funami.tech^
 ||picuki.tech^
 ||pixnoy.tech^
 ||red.randindustries.tech^
+||rd.777.tf^
 ||hp.ngn.tf^
 ||red.ngn.tf^
 ||rdt.trom.tf^
+||reddi.tk^
 ||anonyig.to^
 ||bunkr.to^
 ||cyberdrop.to^
@@ -1897,6 +1926,7 @@
 ||dumpor.to^
 ||fapello.to^
 ||filemoon.to^
+||bob.fr.to^
 ||greatfon.to^
 ||imginn.to^
 ||imx.to^
@@ -1942,6 +1972,7 @@
 ||pixwox.top^
 ||smihub.top^
 ||tikvib.top^
+||rl.ca.zorby.top^
 ||rl.zorby.top^
 ||curate.liv.town^
 ||hikayeizleme.com.tr^
@@ -2004,6 +2035,7 @@
 ||smihub.vip^
 ||thothub.vip^
 ||tikvib.vip^
+||pirate.vodka^
 ||dood.watch^
 ||instastories.watch^
 ||instasave.website^
@@ -2032,7 +2064,9 @@
 ||picuki.ws^
 ||pixnoy.ws^
 ||pixwox.ws^
+||lr.foss.wtf^
 ||q.307200.xyz^
+||lr.4201337.xyz^
 ||bibliogram.albony.xyz^
 ||libreddit.albony.xyz^
 ||libreddit.alefvanoon.xyz^
@@ -2056,6 +2090,7 @@
 ||imginn.xyz^
 ||reddit.jeremyh.xyz^
 ||leddit.xyz^
+||r.madreyk.xyz^
 ||mollygram.xyz^
 ||picnob.xyz^
 ||picnobi.xyz^
@@ -2064,6 +2099,7 @@
 ||pixnoy.xyz^
 ||pixwox.xyz^
 ||redlib.scanash.xyz^
+||lr.slipfox.xyz^
 ||smihub.xyz^
 ||snapinsta.xyz^
 ||storiesig.xyz^
