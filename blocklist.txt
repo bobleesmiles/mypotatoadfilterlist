@@ -1,6 +1,6 @@
 ! Title: Social media mirror blocklist
-! Updated: 2026-12-06 20:01 UTC
-! Entries: 2031 (cap 40000)
+! Updated: 2026-12-07 04:30 UTC
+! Entries: 2032 (cap 40000)
 /(^|\.)(story|stories)-?(view|anon|sav|down|ig|insta)/
 /(^|\.)insta(gram)?-?(view|stalk|stor|anon|sav|down|peek|nav)/
 /eddit/$denyallow=reddit.com|redditstatic.com|redditmedia.com|redditinc.com|reddithelp.com|fastly.net
@@ -834,6 +834,7 @@
 ||turbovid.cr^
 ||twit.0r.cx^
 ||dood.cx^
+||litexiv.maidfailure.cymru^
 ||kittygram.nexussfan.cz^
 ||nitter.cz^
 ||bibliogram.13ad.de^
