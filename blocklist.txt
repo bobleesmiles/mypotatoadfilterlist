@@ -1,6 +1,6 @@
 ! Title: Social media mirror blocklist
-! Updated: 2026-12-07 04:30 UTC
-! Entries: 2032 (cap 40000)
+! Updated: 2026-12-12 04:43 UTC
+! Entries: 2034 (cap 40000)
 /(^|\.)(story|stories)-?(view|anon|sav|down|ig|insta)/
 /(^|\.)insta(gram)?-?(view|stalk|stor|anon|sav|down|peek|nav)/
 /eddit/$denyallow=reddit.com|redditstatic.com|redditmedia.com|redditinc.com|reddithelp.com|fastly.net
@@ -1189,6 +1189,7 @@
 ||snoo.ioens.is^
 ||redlib.linuxenby.is^
 ||mixdrop.is^
+||nitter.tiekoetter.is^
 ||proxitok.belloworld.it^
 ||libredd.it^
 ||nitter.it^
@@ -1896,6 +1897,7 @@
 ||kemono.st^
 ||nitter.mizuki.st^
 ||pawchive.st^
+||shitter.privacy2026.st^
 ||simpcity.st^
 ||picuki.store^
 ||pixnoy.store^
